@@ -15,11 +15,19 @@
     "category": "outerwear.light_jackets",
     "source": "Grailed",
     "product_url": "https://www.grailed.com/listings/110283203",
-    "visible": false
+    "visible": true,
+    "brand": "FTP",
+    "sizes": {
+      "S": 2,
+      "M": 4,
+      "L": 2
+    },
+    "store_url": "https://www.grailed.com/listings/110283203",
+    "owner_email": "seller@issuederror.demo"
   },
   {
     "listing_id": "109586038",
-    "item_name": "Levi’s Black Denin Jacket",
+    "item_name": "Levi\u2019s Black Denin Jacket",
     "images": [
       "https://media-assets.grailed.com/prd/listing/temp/465fc79a941b4fe3bbaa0882f355c2e7"
     ],
@@ -129,7 +137,14 @@
     "source": "Grailed",
     "product_url": "https://www.grailed.com/listings/107565041",
     "store_url": "https://www.grailed.com/listings/107565041",
-    "visible": true
+    "visible": true,
+    "brand": "ARC'TERYX",
+    "sizes": {
+      "S": 2,
+      "M": 3,
+      "L": 2
+    },
+    "owner_email": "seller@issuederror.demo"
   },
   {
     "listing_id": "109912562",
@@ -234,7 +249,15 @@
     "category": "tops.short_sleeve_shirts",
     "source": "Grailed",
     "product_url": "https://www.grailed.com/listings/110127323",
-    "visible": false
+    "visible": true,
+    "brand": "UNDERCOVER",
+    "sizes": {
+      "S": 3,
+      "M": 4,
+      "L": 2
+    },
+    "store_url": "https://www.grailed.com/listings/110127323",
+    "owner_email": "seller@issuederror.demo"
   },
   {
     "listing_id": "109319126",
@@ -249,11 +272,19 @@
     "category": "tops.short_sleeve_shirts",
     "source": "Grailed",
     "product_url": "https://www.grailed.com/listings/109319126",
-    "visible": false
+    "visible": true,
+    "brand": "NUMBER (N)INE",
+    "sizes": {
+      "S": 2,
+      "M": 3,
+      "L": 1
+    },
+    "store_url": "https://www.grailed.com/listings/109319126",
+    "owner_email": "seller@issuederror.demo"
   },
   {
     "listing_id": "101756648",
-    "item_name": "Philipp Plein Scarface Men’s Graphic T-Shirt White",
+    "item_name": "Philipp Plein Scarface Men\u2019s Graphic T-Shirt White",
     "images": [
       "https://media-assets.grailed.com/prd/listing/temp/51d3d69065b54b4280fefc7a2b1e4efb"
     ],
@@ -305,7 +336,7 @@
   },
   {
     "listing_id": "109895677",
-    "item_name": "AMIRI Arts District Graphic T-Shirt – Black",
+    "item_name": "AMIRI Arts District Graphic T-Shirt \u2013 Black",
     "images": [
       "https://media-assets.grailed.com/prd/listing/temp/dee08b7a73054f428861dcfa95a664c9"
     ],
@@ -346,7 +377,15 @@
     "category": "bottoms.denim",
     "source": "Grailed",
     "product_url": "https://www.grailed.com/listings/108201602",
-    "visible": false
+    "visible": true,
+    "brand": "ACNE STUDIOS",
+    "sizes": {
+      "S": 2,
+      "M": 3,
+      "L": 2
+    },
+    "store_url": "https://www.grailed.com/listings/108201602",
+    "owner_email": "seller@issuederror.demo"
   },
   {
     "listing_id": "107455177",
@@ -541,7 +580,15 @@
     "category": "footwear.hitop_sneakers",
     "source": "Grailed",
     "product_url": "https://www.grailed.com/listings/108257469",
-    "visible": false
+    "visible": true,
+    "brand": "PUMA",
+    "sizes": {
+      "S": 2,
+      "M": 4,
+      "L": 3
+    },
+    "store_url": "https://www.grailed.com/listings/108257469",
+    "owner_email": "seller@issuederror.demo"
   },
   {
     "listing_id": "109493761",
@@ -560,7 +607,7 @@
   },
   {
     "listing_id": "109493771",
-    "item_name": "Air Jordan 2 Retro x Union LA ‘Rattan’",
+    "item_name": "Air Jordan 2 Retro x Union LA \u2018Rattan\u2019",
     "images": [
       "https://media-assets.grailed.com/prd/listing/temp/18f37d3213674b5c96e22179ad06c4dc"
     ],
@@ -575,7 +622,7 @@
   },
   {
     "listing_id": "109493698",
-    "item_name": "Air Jordan 29 ‘Playoff Home’",
+    "item_name": "Air Jordan 29 \u2018Playoff Home\u2019",
     "images": [
       "https://media-assets.grailed.com/prd/listing/temp/98fe4572f82d4214b701497c24079250"
     ],
@@ -590,7 +637,7 @@
   },
   {
     "listing_id": "108378728",
-    "item_name": "Rick Owen’s Leather Ramones Grey Size 10",
+    "item_name": "Rick Owen\u2019s Leather Ramones Grey Size 10",
     "images": [
       "https://media-assets.grailed.com/prd/listing/temp/b315fc940e6945cabcae3d43784a34ef"
     ],

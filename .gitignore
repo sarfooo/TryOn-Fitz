@@ -3,7 +3,11 @@ __pycache__/
 .DS_Store
 data/catalog.json
 data/catalog.tmp
+data/.*.tmp
 web/uploads/
 data/accounts.sqlite3
 data/accounts.sqlite3-shm
 data/accounts.sqlite3-wal
+data/fitz.db
+data/fitz.db-shm
+data/fitz.db-wal

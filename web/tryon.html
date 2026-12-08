@@ -1,3 +1,206 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fitz · try on</title><link rel="stylesheet" href="/styles.css"></head><body>
-<header class="topbar"><a class="wordmark" href="/">fitz<span>.</span></a><nav><a href="/">Shop</a><a href="/wardrobe.html">My Wardrobe</a><a id="seller-link" href="/seller.html" hidden>Seller panel</a><a id="account-link" href="/account.html">Log in</a><button id="logout-btn" class="nav-button" type="button" hidden>Log out</button></nav></header>
-<main class="page"><section class="hero"><div><h1>Try on</h1><p>Choose a mannequin size to preview the item. Actual fit may differ.</p></div><a class="preview-link" href="/">Back to shop</a></section><div class="tryon-layout"><aside class="panel"><h2>Mannequin size</h2><div id="body-options" class="size-options" aria-label="Mannequin size"></div><p id="save-note" class="muted">Log in to keep this choice for next time.</p></aside><section class="panel preview-panel"><h2>Preview</h2><div class="mannequin-stage" id="mannequin-stage"><img class="mannequin-base" src="/mannequin.svg" alt="Selected mannequin"><img id="garment-overlay" class="garment-overlay" alt="Selected garment on mannequin" hidden></div><p id="tryon-status" role="status">Loading piece…</p><button id="retry-btn" class="outline-action" type="button" hidden>Retry preview</button></section><aside class="panel"><h2>Item</h2><img id="tryon-item-image" class="tryon-thumb" alt=""><h3 id="tryon-title">Loading…</h3><p id="tryon-price" class="detail-price"></p><p id="tryon-category" class="muted"></p><h3>Available sizes</h3><div id="item-sizes" class="size-options"></div><p id="stock-note" class="muted"></p><a id="buy-link" class="primary-button action-link" target="_blank" rel="noopener noreferrer" hidden>Buy</a><a class="outline-action action-link" href="/">Keep browsing</a></aside></div></main><script src="/nav.js" defer></script><script src="/tryon.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FITZ ⇌ TRY-ON STUDIO</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@400;500;700&family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-left" aria-label="Primary">
+        <a href="/">Shop</a>
+        <a href="/wardrobe.html">My Wardrobe</a>
+        <a id="seller-link" href="/seller.html" hidden>Seller Studio</a>
+        <a id="admin-link" href="/admin.html" hidden>Admin Panel</a>
+      </nav>
+      <a class="wordmark" href="/">FITZ <span>⇌ ERROR</span></a>
+      <div class="nav-right">
+        <span id="nav-user-badge" class="role-pill" hidden></span>
+        <a id="account-link" href="/account.html">Log in</a>
+        <button id="logout-btn" class="nav-button" type="button" hidden>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero compact-hero">
+      <div>
+        <span class="eyebrow">VIRTUAL FITTING ROOM // STUDIO MANNEQUIN</span>
+        <h1>Try On</h1>
+        <p>Anatomically fitted garment &amp; footwear preview on an S/M/L sculpted mannequin — layer a full outfit, save to wardrobe, or purchase directly.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-outline btn-sm" href="/">← Back to Inventory</a>
+      </div>
+    </section>
+
+    <div class="tryon-layout">
+      <aside class="panel">
+        <span class="eyebrow">BODY PROFILE</span>
+        <h2>Mannequin Size</h2>
+        <div id="body-options" class="size-options" aria-label="Mannequin size"></div>
+        <p id="save-note" class="muted">Log in to save your mannequin preference.</p>
+
+        <div class="fit-sliders" id="measure-panel">
+          <span class="eyebrow" style="margin-bottom:0;">MY MEASUREMENTS (CM)</span>
+          <div class="measure-grid">
+            <label>Height<input id="mv-height-in" type="number" min="100" max="230" step="1" inputmode="numeric" placeholder="175"></label>
+            <label>Chest<input id="mv-chest-in" type="number" min="50" max="180" step="1" inputmode="numeric" placeholder="100"></label>
+            <label>Waist<input id="mv-waist-in" type="number" min="40" max="170" step="1" inputmode="numeric" placeholder="82"></label>
+            <label>Hip<input id="mv-hip-in" type="number" min="50" max="190" step="1" inputmode="numeric" placeholder="102"></label>
+          </div>
+          <p id="measure-readout" class="muted" style="margin:0; font-size:11px;"></p>
+          <button id="save-measure-btn" class="btn-ghost btn-sm" type="button">Save Measurements</button>
+        </div>
+
+        <div class="fit-sliders">
+          <span class="eyebrow" style="margin-bottom:0;">DRAPE ALIGNMENT</span>
+          <div class="slider-row">
+            <div class="slider-head"><span>Vertical Offset</span><span id="pos-y-val">0%</span></div>
+            <input id="pos-y" type="range" min="-15" max="15" value="0" aria-label="Vertical Offset">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Garment Scale</span><span id="scale-val">100%</span></div>
+            <input id="scale-g" type="range" min="80" max="125" value="100" aria-label="Garment Scale">
+          </div>
+          <button id="reset-drape-btn" class="btn-ghost btn-sm" type="button">Reset Alignment</button>
+        </div>
+
+        <div id="fit-layers-panel" class="fit-layers-section" hidden>
+          <span class="eyebrow" style="margin-bottom:0;">STYLE FULL FIT</span>
+          <p class="muted" style="margin:0; font-size:11px;">Mix &amp; match pieces directly on the mannequin:</p>
+          <div id="fit-layer-list" class="fit-layer-list"></div>
+          <p id="fit-look-total" class="fit-look-total" hidden></p>
+          <button id="clear-layers-btn" class="btn-ghost btn-sm" type="button" hidden>Clear Extra Layers</button>
+        </div>
+      </aside>
+
+      <section class="panel preview-panel">
+        <span class="eyebrow">STUDIO STAGE</span>
+        <h2>Live Preview</h2>
+        <div class="mannequin-stage" id="mannequin-stage" data-size="M">
+          <svg class="mannequin-base" viewBox="0 0 360 620" role="img" aria-label="Full-body articulated studio fitting mannequin">
+            <defs>
+              <radialGradient id="stageBg" cx="50%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#1c1c21"/>
+                <stop offset="55%" stop-color="#0d0d10"/>
+                <stop offset="100%" stop-color="#050506"/>
+              </radialGradient>
+              <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#000000" stop-opacity="0.9"/>
+                <stop offset="65%" stop-color="#000000" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="sculptBody" x1="15%" y1="0%" x2="88%" y2="100%">
+                <stop offset="0%" stop-color="#3c3c44"/>
+                <stop offset="32%" stop-color="#28282f"/>
+                <stop offset="68%" stop-color="#1b1b20"/>
+                <stop offset="100%" stop-color="#111115"/>
+              </linearGradient>
+              <linearGradient id="sculptLimb" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#34343c"/>
+                <stop offset="48%" stop-color="#222228"/>
+                <stop offset="100%" stop-color="#141418"/>
+              </linearGradient>
+              <linearGradient id="rimStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.52)"/>
+                <stop offset="50%" stop-color="rgba(255,255,255,0.22)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0.12)"/>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="620" fill="url(#stageBg)"/>
+            <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+              <line x1="180" y1="18" x2="180" y2="594"/>
+              <line x1="26" y1="34" x2="334" y2="34" stroke-dasharray="2 6"/>
+              <line x1="26" y1="138" x2="334" y2="138" stroke-dasharray="2 6"/>
+              <line x1="26" y1="215" x2="334" y2="215" stroke-dasharray="2 6"/>
+              <line x1="26" y1="296" x2="334" y2="296" stroke-dasharray="2 6"/>
+              <line x1="26" y1="332" x2="334" y2="332" stroke-dasharray="2 6"/>
+              <line x1="26" y1="458" x2="334" y2="458" stroke-dasharray="2 6"/>
+              <line x1="40" y1="582" x2="320" y2="582" stroke="rgba(255,255,255,0.1)"/>
+            </g>
+            <g id="mq-body">
+              <ellipse cx="180" cy="584" rx="76" ry="11" fill="url(#floorShadow)"/>
+              <g id="mq-upper" stroke="url(#rimStroke)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M166 101 C166 112 164 119 156 124 L204 124 C196 119 194 112 194 101 Z" fill="url(#sculptBody)"/>
+                <path d="M180 34 C199 34 211 49 210 69 C209 86 198 104 180 105 C162 104 151 86 150 69 C149 49 161 34 180 34 Z" fill="url(#sculptBody)"/>
+                <g id="mannequin-left-arm" class="mannequin-arm mannequin-arm-left">
+                  <circle cx="124" cy="144" r="11" fill="url(#sculptLimb)" stroke="none"/>
+                  <path d="M126 136 C115 141 110 156 107 180 L102 246 C100 268 100 294 99 314 C98 325 101 338 107 342 C112 344 117 339 118 329 L121 274 C122 244 126 206 131 184 Z" fill="url(#sculptLimb)"/>
+                </g>
+                <g id="mannequin-right-arm" class="mannequin-arm mannequin-arm-right">
+                  <circle cx="236" cy="144" r="11" fill="url(#sculptLimb)" stroke="none"/>
+                  <path d="M234 136 C245 141 250 156 253 180 L258 246 C260 268 260 294 261 314 C262 325 259 338 253 342 C248 344 243 339 242 329 L239 274 C238 244 234 206 229 184 Z" fill="url(#sculptLimb)"/>
+                </g>
+                <path d="M156 123 C142 128 131 131 124 137 C121 154 125 174 131 196 C137 220 140 250 137 278 C134 295 133 308 136 320 C145 334 164 342 180 342 C196 342 215 334 224 320 C227 308 226 295 223 278 C220 250 223 220 229 196 C235 174 239 154 236 137 C229 131 218 128 204 123 C196 128 188 131 180 131 C172 131 164 128 156 123 Z" fill="url(#sculptBody)"/>
+                <g fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-linecap="round">
+                  <path d="M180 132 L180 338"/>
+                  <path d="M142 146 Q180 156 218 146"/>
+                  <path d="M137 206 Q180 216 223 206"/>
+                  <path d="M141 278 Q180 286 219 278"/>
+                </g>
+              </g>
+              <g id="mq-legs" stroke="url(#rimStroke)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M135 312 C133 346 136 392 142 442 C145 474 145 516 146 552 L144 567 C138 573 130 578 130 582 C130 585 144 586 156 586 C164 586 168 582 169 576 L171 552 C173 514 176 472 175 442 C174 404 177 368 179 342 L180 326 Z" fill="url(#sculptLimb)"/>
+                <path d="M225 312 C227 346 224 392 218 442 C215 474 215 516 214 552 L216 567 C222 573 230 578 230 582 C230 585 216 586 204 586 C196 586 192 582 191 576 L189 552 C187 514 184 472 185 442 C186 404 183 368 181 342 L180 326 Z" fill="url(#sculptLimb)"/>
+                <g fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-linecap="round">
+                  <path d="M152 448 Q160 452 169 448"/>
+                  <path d="M191 448 Q200 452 208 448"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <div id="mannequin-extra-layers"></div>
+          <img id="garment-overlay" class="garment-overlay fitted-layer" alt="Selected garment fitted on mannequin" hidden>
+          <div class="stage-hud" aria-hidden="true">
+            <div class="hud-row" style="top:5%"><span class="hud-label">HEIGHT</span><span class="hud-value" id="mv-height">175cm</span></div>
+            <div class="hud-row" style="top:34.2%"><span class="hud-label">CHEST</span><span class="hud-value" id="mv-chest">100cm</span></div>
+            <div class="hud-row" style="top:47.3%"><span class="hud-label">WAIST</span><span class="hud-value" id="mv-waist">82cm</span></div>
+            <div class="hud-row" style="top:53.1%"><span class="hud-label">HIP</span><span class="hud-value" id="mv-hip">102cm</span></div>
+          </div>
+        </div>
+        <p id="tryon-status" class="status" role="status" style="margin-bottom:8px;">Fitting garment to mannequin…</p>
+        <div class="stage-toolbar">
+          <button id="toggle-cutout-btn" class="btn-outline btn-sm" type="button" hidden>View Original Photo</button>
+          <button id="retry-btn" class="btn-outline btn-sm" type="button" hidden>Retry Preview</button>
+        </div>
+      </section>
+
+      <aside class="panel tryon-item-panel">
+        <span id="tryon-brand" class="eyebrow">GARMENT</span>
+        <img id="tryon-item-image" class="tryon-thumb" alt="">
+        <h3 id="tryon-title">Loading…</h3>
+        <p id="tryon-price" class="detail-price"></p>
+        <p id="tryon-category" class="muted"></p>
+        <p id="tryon-desc" class="detail-desc"></p>
+        <p id="tryon-measure" class="muted" style="font-size:11px;"></p>
+
+        <span class="eyebrow" style="margin-top:10px;">AVAILABLE SIZES</span>
+        <div id="item-sizes" class="size-options"></div>
+        <p id="stock-note" class="muted" style="margin-bottom:4px;"></p>
+
+        <div class="detail-actions">
+          <button id="purchase-btn" class="btn-primary full" type="button" disabled>Purchase Now</button>
+          <button id="save-wardrobe-btn" class="btn-outline full" type="button" disabled>Save to Wardrobe</button>
+          <a id="buy-link" class="btn-ghost full" target="_blank" rel="noopener noreferrer" hidden>Buy on Brand Store ↗</a>
+          <a class="btn-ghost full" href="/">Keep Browsing</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    I S S U E D ⇌ E R R O R &nbsp;·&nbsp; TRYON FITZ FITTING ROOM
+  </footer>
+
+  <script src="/nav.js" defer></script>
+  <script src="/checkout.js" defer></script>
+  <script src="/tryon.js" defer></script>
+</body>
+</html>

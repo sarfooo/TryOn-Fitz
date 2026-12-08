@@ -1,3 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fitz · wardrobe</title><link rel="stylesheet" href="/styles.css"></head><body>
-<header class="topbar"><a class="wordmark" href="/">fitz<span>.</span></a><nav><a href="/">Shop</a><a class="active" href="/wardrobe.html">My Wardrobe</a><a id="seller-link" href="/seller.html" hidden>Seller panel</a><a id="account-link" href="/account.html">Log in</a><button id="logout-btn" class="nav-button" type="button" hidden>Log out</button></nav></header>
-<main class="page narrow-page"><span class="eyebrow">YOUR WARDROBE</span><h1>My Wardrobe</h1><section class="panel" id="wardrobe-state">Checking your account…</section></main><script src="/nav.js" defer></script><script src="/wardrobe.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FITZ ⇌ MY WARDROBE</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@400;500;700&family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-left" aria-label="Primary">
+        <a href="/">Shop</a>
+        <a class="active" href="/wardrobe.html">My Wardrobe</a>
+        <a id="seller-link" href="/seller.html" hidden>Seller Studio</a>
+        <a id="admin-link" href="/admin.html" hidden>Admin Panel</a>
+      </nav>
+      <a class="wordmark" href="/">FITZ <span>⇌ ERROR</span></a>
+      <div class="nav-right">
+        <span id="nav-user-badge" class="role-pill" hidden></span>
+        <a id="account-link" href="/account.html?next=/wardrobe.html">Log in</a>
+        <button id="logout-btn" class="nav-button" type="button" hidden>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">PERSONAL ARCHIVE // SAVED PIECES &amp; ORDERS</span>
+        <h1>My Wardrobe</h1>
+        <p>Revisit garments you saved from the fitting room and track your simulated purchases.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-outline" href="/">Browse Inventory →</a>
+      </div>
+    </section>
+
+    <section id="wardrobe-gate" class="gate-card" hidden>
+      <span class="eyebrow">ACCOUNT REQUIRED</span>
+      <h2>Log in to View My Wardrobe</h2>
+      <p>Your saved garments, mannequin preference, and simulated purchase history are stored securely with your account.</p>
+      <div class="gate-actions">
+        <a class="btn-primary" href="/account.html?next=/wardrobe.html">Log in →</a>
+        <a class="btn-outline" href="/">Continue as Guest</a>
+      </div>
+    </section>
+
+    <div id="wardrobe-content" class="dashboard-main" hidden>
+      <section class="panel wardrobe-profile-bar">
+        <div>
+          <span class="eyebrow">BODY PROFILE</span>
+          <strong id="wardrobe-user-email">Signed-in account</strong>
+          <p id="wardrobe-mannequin-note" class="muted" style="margin:4px 0 0;">Saved mannequin size applied automatically in the Try-On studio.</p>
+        </div>
+        <div id="wardrobe-mannequin-options" class="size-options compact" role="group" aria-label="Saved mannequin size"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">SAVED GARMENTS</span>
+            <h2>Saved Looks &amp; Pieces</h2>
+          </div>
+          <span id="saved-count" class="muted">0 saved</span>
+        </div>
+        <div id="saved-grid" class="wardrobe-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">PURCHASE HISTORY</span>
+            <h2>My Simulated Orders</h2>
+          </div>
+          <span id="orders-count" class="muted">0 orders</span>
+        </div>
+        <div id="orders-wrap"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    I S S U E D ⇌ E R R O R &nbsp;·&nbsp; TRYON FITZ WARDROBE
+  </footer>
+
+  <script src="/nav.js" defer></script>
+  <script src="/checkout.js" defer></script>
+  <script src="/wardrobe.js" defer></script>
+</body>
+</html>

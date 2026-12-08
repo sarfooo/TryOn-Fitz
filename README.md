@@ -1,57 +1,61 @@
-# TryOn Fitz
+# TryOn Fitz × ISSUED ERROR
 
-A small, standalone demo extracted from [the fitz hackathon repo](https://github.com/sarfooo/-fitz). It has a shopper catalog, account pages, a public seller studio preview with protected editing, saved Grailed inventory, a basic mannequin preview, and optional Gemini photo previews. The interface uses a plain white mock design.
+A full-stack virtual fitting room and storefront built for CPS 4301 (Team 8) in the monochrome brutalist-luxury aesthetic of [issuederror.com](https://issuederror.com/). Includes a filterable shopper catalog, interactive S/M/L mannequin try-on with automatic garment background cleanup, optional Gemini AI photo lookbook previews, simulated in-app checkout with live stock tracking, My Wardrobe, a dedicated **Seller Studio** (`/seller.html`), and a strict **Admin Panel** (`/admin.html`) backed by SQLite (`db.py`).
 
-## Run
+## Run locally
 
-Requires Python 3.9 or newer. No Supabase project is needed. For the most reliable Grailed search, install the same `tls-client` package used by the original fitz scraper into your existing Python:
+Requires Python 3.9+ (uses Python stdlib `sqlite3` and `http.server` — no external database or paid service required). Optional Grailed TLS helper:
 
 ```sh
 python3 -m pip install --user -r requirements-grailed.txt
 ```
 
-The server can use Python's built-in HTTP client if `tls-client` is unavailable, although Grailed may reject that client.
+Start the server:
 
 ```sh
-cd /Users/michael/fitz-demo
 python3 server.py
 ```
 
-Open `http://localhost:8000` for the shop. The built-in shopper demo login is `shopper@tryonfitz.demo` / `DemoShopper123`. On each start, the server prints a generated brand-owner login in the terminal. Set `FITZ_ADMIN_EMAIL` and `FITZ_ADMIN_PASSWORD` to choose your own. Anyone can preview published inventory at `/seller.html`. Sign in as a brand owner to manage inventory. Signup, login, sessions, and mannequin choices are simulated in server memory and reset on restart. The catalog works without a Gemini key. The repository includes 40 real Grailed listings in `data/catalog.seed.json`; edits are written to `data/catalog.json`. Seller uploads live in `web/uploads/`. These data files are local and ignored by Git.
+Open `http://localhost:8000`.
 
-## Deploy the prototype
+### Demo Accounts (persisted in `data/fitz.db`)
 
-The repository includes a Render Blueprint in `render.yaml`. Connect this GitHub repository to Render and create a Blueprint from it. Render will use `PORT` and the Blueprint sets `HOST=0.0.0.0`. Set `FITZ_ADMIN_EMAIL` and `FITZ_ADMIN_PASSWORD` in the service environment if a chosen admin login is needed. The free service is suitable for a temporary demo, but its filesystem is ephemeral: catalog edits and uploaded pictures can disappear on restart or after idle spin-down. Simulated accounts and mannequin choices always reset on restart. For durable catalog data, use a paid persistent disk mounted at `/var/data` and set both `FITZ_DATA_DIR=/var/data` and `FITZ_UPLOAD_DIR=/var/data/uploads` in the service environment. The seed catalog remains available after a reset.
+| Role | Email | Password | Access |
+| --- | --- | --- | --- |
+| **Shopper** | `shopper@tryonfitz.demo` | `DemoShopper123` | Shop, Mannequin Try-On, Simulated Purchase, My Wardrobe |
+| **Brand Seller** | `seller@issuederror.demo` | `DemoSeller123` | Everything above + **Seller Studio** (`/seller.html`) |
+| **Platform Admin** | `admin@tryonfitz.local` | `DemoAdmin123` | Everything above + **Admin Panel** (`/admin.html`) |
 
-The admin can add products with a name, price, picture, S/M/L stock and optional store URL. They can publish or hide products, edit details and photos, and import Grailed listings. Shoppers see only published items, can open a product gallery, choose an available size, and try the item on an S/M/L mannequin. The size choice persists for logged-in shoppers while the server is running. Buy appears only when a product has a store URL. The published sample points to its Grailed listing; no issuederror URL is bundled with this prototype.
+Override demo seller/admin credentials via `FITZ_SELLER_EMAIL`, `FITZ_SELLER_PASSWORD`, `FITZ_ADMIN_EMAIL`, and `FITZ_ADMIN_PASSWORD`.
 
-This is a small MVC-style local demo: `auth.py` holds temporary users and sessions in server memory, the catalog functions in `server.py` store product data, `Handler` in `server.py` handles requests, and `web/` holds the views. The mannequin preview is a local image overlay with a five-second timeout and Retry option. It is an approximate visual preview, especially for nontransparent product photos; it does not measure fit. Saved looks are planned for Sprint 2.
+## Key Features (Final Sprint)
 
-### Gemini image rendering
+- **Issued Error Aesthetic:** Pure black `#000` canvas, `#090909` / `#111` architectural panels, `Lexend Zetta` display typography + `Quantico` geometric UI font, `0px` sharp geometry, and responsive mobile support.
+- **Seller Studio (`/seller.html`):** Sidebar workspace with `Inventory`, `+ Add Product`, `Orders`, and `Analytics`.
+  - Drag-and-drop garment upload with server-side **OpenCV GrabCut + Guided-Filter background removal** (with Canvas fallback) + live Cutout / Original / Articulated On-Mannequin preview before publishing (GitHub Issue #1).
+  - Explicit Save Changes inspector with full metadata editing (name, brand, category, colorway, price, description, S/M/L stock, external store URL), cover/gallery photo manager, publish/unpublish toggle, and Delete with orphaned file cleanup.
+  - Real-time customer order queue with status fulfillment (`confirmed` → `processing` → `shipped` / `cancelled`, with automatic stock restoration on cancel) and sortable try-on/save/purchase analytics.
+- **Admin Panel (`/admin.html`):** Strict `admin`-only governance console (`Overview`, `Catalog Moderation`, `Users & Roles`, `Orders & Audit Log`) with RBAC provisioning, cross-brand catalog moderation, Grailed seed import, and a security audit trail logging denied unauthorized attempts (US-19).
+- **Shop → Try-On → Simulated Purchase → Wardrobe:**
+  - Filter by category, search, and sort.
+  - Try on any uploaded garment on an S/M/L mannequin with drape alignment controls, save to My Wardrobe, or click **Purchase** for an in-app simulated checkout (`POST /api/orders`) that decrements S/M/L stock atomically and generates an order receipt (`IE-XXXXXX`). External brand store links are also supported with click tracking.
+- **Optional Gemini AI Lookbook:** Set `GOOGLE_API_KEY` (and optional `FITZ_IMAGE_MODEL`, default `gemini-3.1-flash-image`) to enable `/api/render`.
 
-Set `GOOGLE_API_KEY` in the server environment and restart the server. For example, run `export GOOGLE_API_KEY='your-key'` before `python3 server.py`. `FITZ_IMAGE_MODEL` defaults to `gemini-3.1-flash-image`. The server requests a 1K, 2:3 image and accepts up to four garments. [Google's model documentation](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image) confirms this model supports image inputs and image generation. Google lists [no free API tier](https://ai.google.dev/gemini-api/docs/pricing) for this image model. A Gemini Pro subscription does not automatically provide API billing; the API key needs access to the image model.
+## Sprint 03 Enhancements
 
-The render is a visual styling preview, not a measurement of actual fit. The default model photo was replaced with a drawn placeholder; upload a full-body model photo to enable rendering. Grailed search relies on an undocumented upstream flow, so it can fail when Grailed changes it or blocks automated access. Existing saved inventory remains available when Grailed is offline.
+- **Wardrobe & photo deletion:** Remove saved pieces from My Wardrobe (`DELETE /api/me/wardrobe/<id>`, per-user scoped), and delete individual gallery photos in Seller Studio — the cover falls back to the next photo and orphaned `/uploads/` files are cleaned from disk automatically. The last remaining photo cannot be removed.
+- **Mannequin measurements (dynamic resizing) & undistorted garment fitting:** Shoppers can enter body measurements (height / chest / waist / hip, cm) in the Try-On studio body profile; S/M/L chips act as presets. Measurements persist per account via `PATCH /api/me/mannequin`, are echoed on `/api/me` and the wardrobe page, and **dynamically resize the mannequin itself** — the SVG upper body scales with chest, legs with hip, and the whole figure with height (feet planted), while `GET /api/fitted/<id>?body=M&height=..&chest=..&waist=..&hip=..` maps the torso panel with an isotropic rigid-torso grid (`fitting.py`) so logos, graphics, collars, and zippers keep their original proportions with zero skew, while outer sleeves align cleanly with the mannequin's articulated arms and footwear seats onto each individual foot. Sellers can store per-product garment measurements (length/chest/waist) which are exposed on the public product/try-on pages.
+- **Full-outfit wardrobe saves:** "Save to Wardrobe" in the Try-On studio stores the whole layered look (primary piece + active fit layers, max 6) as one wardrobe entry (`outfit` JSON, validated server-side against live catalog items). The wardrobe page renders it as a `FULL LOOK nPC` card with piece list and look total; `DELETE /api/me/wardrobe/<id>` removes the whole entry.
+- **Product editing & try-on statistics:** Seller Studio explicit-save editor (name, brand, price, category, color, description, store URL, garment measurements, S/M/L stock, publish toggle, gallery management, delete). Try-on events (`/api/events`) roll up per product and in totals on the Seller Studio Analytics tab and the Admin Panel overview (`tryons`, `saves`, `purchase_clicks`, `purchases`, `units_sold`, `revenue`).
 
-To test a real Grailed search separately from the UI, run `python3 test_grailed_live.py` from a networked terminal. It prints the listing count, first three returned items, and whether the first garment image can be downloaded for rendering.
+## Deploy on Render
 
-## What was extracted
-
-| Original fitz feature | This demo |
-| --- | --- |
-| Grailed TLS session and Algolia search in `backend/scraper/api.py` | `/api/search` and saved 40-item import |
-| Multi-image Gemini composition in `backend/app/services/banana.py` | `/api/render` |
-| Avatar + garment selection in `TryOnPanel.tsx` | Client shop fitting room |
-| Supabase auth, credits, render jobs, angles | Temporary in-memory auth supports the Sprint 1 demo; credits, jobs, and angles are omitted |
-
-## Optimization plan
-
-The original `POST /tryon/fit` captions **each** selected garment with Gemini, then sends the avatar and all garment images to Nano Banana 2. This demo sends the images directly to Gemini first, avoiding those extra captioning calls. The `/api/render` response includes `model`, `elapsed_ms`, and available `usage`. Score garment fidelity, identity preservation, anatomy, and latency on real Grailed listings. Generate extra camera angles only when a user requests them; the original path can make four additional image calls.
-
-Current public list prices from [Google's Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) are roughly **$0.067 per 1K image** for Gemini 3.1 Flash Image, plus image/text input and any text output. A four-angle expansion is therefore roughly another **$0.268 in image output** before input costs. Google lists Flash Lite Image at a lower price; benchmark its garment and identity fidelity before using it. OpenAI's [image API docs](https://developers.openai.com/api/reference/resources/images/methods/generate) say the original fallback `gpt-image-1` was shut down on October 23, 2026, so that fallback needs migration before comparison.
-
-Suggested measurement set: 20 outfits (single piece, top + bottom, layered outerwear, graphics, unusual silhouettes), three runs each, fixed 1K output and prompt. Capture total cost from Gemini billing/usage, median and p95 latency, and blind 1–5 quality ratings. Cache completed outputs by avatar hash, ordered garment hashes, model, and prompt version to avoid repeat calls.
+`render.yaml` works out of the box with stdlib Python + `requirements-grailed.txt`. For persistent SQLite + catalog + uploads across restarts, mount a Render disk at `/var/data` and set `FITZ_DATA_DIR=/var/data` and `FITZ_UPLOAD_DIR=/var/data/uploads`.
 
 ## Verification
 
-Run `python3 -m unittest discover -s tests -v`. The tests cover accounts, duplicate email rejection, login, logout, saved mannequin choice, admin access checks, product validation, stock, store URLs, Grailed catalog persistence, and Gemini request construction. The user's networked terminal verified Grailed search. A real Gemini render still requires a key and a networked run.
+Run the full automated unit & end-to-end HTTP test suite:
+
+```sh
+python3 -m unittest discover -s tests -v
+```

@@ -1,3 +1,113 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fitz · account</title><link rel="stylesheet" href="/styles.css"></head><body>
-<header class="topbar"><a class="wordmark" href="/">fitz<span>.</span></a><nav><a href="/">Shop</a><a href="/wardrobe.html">My Wardrobe</a></nav></header>
-<main class="page narrow-page"><span class="eyebrow">YOUR ACCOUNT</span><h1>Welcome to fitz.</h1><p id="seller-login-note" class="muted" hidden>Seller access requires the brand owner login.</p><p class="muted">Demo accounts and mannequin choices reset when the server restarts. Try the shopper login: shopper@tryonfitz.demo / DemoShopper123</p><div class="auth-grid"><form id="signup-form" class="panel form-stack"><h2>Create an account</h2><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" autocomplete="new-password" minlength="8" required></label><button class="primary-button">Sign up</button><p id="signup-error" class="form-error" role="alert"></p></form><form id="login-form" class="panel form-stack"><h2>Log in</h2><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary-button">Log in</button><p id="login-error" class="form-error" role="alert"></p></form></div></main><script src="/account.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FITZ ⇌ ACCOUNT</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@400;500;700&family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-left" aria-label="Primary">
+        <a href="/">Shop</a>
+        <a href="/wardrobe.html">My Wardrobe</a>
+        <a id="seller-link" href="/seller.html" hidden>Seller Studio</a>
+        <a id="admin-link" href="/admin.html" hidden>Admin Panel</a>
+      </nav>
+      <a class="wordmark" href="/">FITZ <span>⇌ ERROR</span></a>
+      <div class="nav-right">
+        <span id="nav-user-badge" class="role-pill" hidden></span>
+        <a id="account-link" class="active" href="/account.html">Log in</a>
+        <button id="logout-btn" class="nav-button" type="button" hidden>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page narrow-page">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">AUTHENTICATION // PERSISTENT SQLITE SESSIONS</span>
+        <h1>Access Portal</h1>
+        <p id="login-context-note">Sign in as a Shopper, Brand Seller, or Platform Admin. Accounts, saved garments, and orders persist across restarts.</p>
+      </div>
+    </section>
+
+    <section id="active-session-banner" class="session-banner" hidden>
+      <div>
+        <span class="eyebrow">ACTIVE SESSION</span>
+        <strong id="session-banner-title">Signed in</strong>
+        <p id="session-banner-sub" class="muted" style="margin:4px 0 0;"></p>
+      </div>
+      <div id="session-banner-actions" class="hero-actions"></div>
+    </section>
+
+    <div class="demo-strip">
+      <span>Demo Quick-Fill:</span>
+      <button class="btn-outline btn-sm demo-fill" type="button" data-email="shopper@tryonfitz.demo" data-pass="DemoShopper123">Shopper</button>
+      <button class="btn-outline btn-sm demo-fill" type="button" data-email="seller@issuederror.demo" data-pass="DemoSeller123">Seller (ISSUED ERROR)</button>
+      <button class="btn-outline btn-sm demo-fill" type="button" data-email="admin@tryonfitz.local" data-pass="DemoAdmin123">Platform Admin</button>
+    </div>
+
+    <div class="auth-grid">
+      <form id="login-form" class="panel form-stack">
+        <div>
+          <span class="eyebrow">RETURNING USER</span>
+          <h2>Log In</h2>
+        </div>
+        <label>Email
+          <input id="login-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label>Password
+          <input id="login-password" type="password" name="password" autocomplete="current-password" required placeholder="••••••••">
+        </label>
+        <button class="btn-primary full" type="submit">Enter Studio →</button>
+        <p id="login-error" class="form-error" role="alert"></p>
+      </form>
+
+      <form id="signup-form" class="panel form-stack">
+        <div>
+          <span class="eyebrow">NEW ACCOUNT</span>
+          <h2>Create Account</h2>
+        </div>
+        <div>
+          <span class="eyebrow">ACCOUNT TYPE</span>
+          <div class="role-toggle">
+            <label class="role-option selected" id="role-opt-shopper">
+              <input type="radio" name="role" value="shopper" checked> Shopper
+            </label>
+            <label class="role-option" id="role-opt-seller">
+              <input type="radio" name="role" value="seller"> Brand Seller
+            </label>
+          </div>
+        </div>
+        <label>Display Name
+          <input type="text" name="display_name" maxlength="80" placeholder="Your name">
+        </label>
+        <label id="signup-brand-wrap" hidden>Brand Name *
+          <input id="signup-brand-input" type="text" name="brand_name" maxlength="80" placeholder="e.g. ISSUED ERROR">
+        </label>
+        <label>Email *
+          <input type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+        </label>
+        <label>Password (min 8 chars) *
+          <input type="password" name="password" autocomplete="new-password" minlength="8" required placeholder="••••••••">
+        </label>
+        <button class="btn-outline full" type="submit">Create Account →</button>
+        <p id="signup-error" class="form-error" role="alert"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    I S S U E D ⇌ E R R O R &nbsp;·&nbsp; TRYON FITZ ACCESS PORTAL
+  </footer>
+
+  <script src="/nav.js" defer></script>
+  <script src="/account.js" defer></script>
+</body>
+</html>

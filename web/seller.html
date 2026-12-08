@@ -1,18 +1,278 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Manage the fitz demo catalog."><title>fitz · seller studio</title><link rel="stylesheet" href="/styles.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TryOn Fitz Seller Studio — upload garments, manage stock, track orders and try-on analytics.">
+  <title>FITZ ⇌ SELLER STUDIO</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@400;500;700&family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
 <body>
-  <header class="topbar"><a class="wordmark" href="/">fitz<span>.</span></a><nav><a href="/">Shop</a><a class="active" href="/seller.html">Seller panel</a><a id="account-link" href="/account.html" hidden></a><button id="logout-btn" class="nav-button" type="button">Log out</button></nav></header>
-  <main class="page seller-page">
-    <section class="hero"><div><h1>Manage products</h1><p>Add products and choose what shoppers can see.</p></div><a class="preview-link" href="/">View shop</a></section>
-    <section class="panel create-panel" hidden><div><span class="eyebrow">ADD A PRODUCT</span><h2>New product</h2></div><form id="create-form" class="create-form"><label>Name <input name="item_name" required maxlength="160" placeholder="Product name"></label><label>Price ($) <input name="price" type="number" min="0.01" max="100000" step="0.01" required></label><label>Picture <input name="picture" type="file" accept="image/png,image/jpeg,image/webp" required></label><label>Category <input name="category" placeholder="Top"></label><label>Store product URL <input name="store_url" type="url" placeholder="https://..."></label><fieldset><legend>Stock by size</legend><label>S <input name="S" type="number" min="0" step="1" value="1" required></label><label>M <input name="M" type="number" min="0" step="1" value="1" required></label><label>L <input name="L" type="number" min="0" step="1" value="1" required></label></fieldset><label class="check-label"><input name="visible" type="checkbox"> Publish now</label><button class="primary-button" type="submit">Save product</button><p id="create-status" role="status"></p></form></section>
-    <section class="seller-shell panel"><div class="seller-top"><div><h2>Inventory <span id="seller-count">0 saved</span></h2></div><button id="import-btn" hidden class="primary-button" type="button">Import Grailed items</button></div>
-      <p id="seller-status" class="status seller-status" role="status">Loading saved pieces…</p>
-      <div class="seller-layout">
-        <aside class="inventory-pane"><label class="search-label" for="seller-filter">SEARCH INVENTORY</label><input id="seller-filter" type="search" placeholder="Search by item or ID"><div id="seller-items" class="inventory-list"></div></aside>
-        <section id="seller-editor" class="editor-pane" aria-label="Selected item details"><div class="editor-empty"><span class="eyebrow">SELECT A PIECE</span><h3>Choose an item to edit.</h3><p>Your product details and gallery will appear here.</p></div></section>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-left" aria-label="Primary">
+        <a href="/">Shop</a>
+        <a href="/wardrobe.html">My Wardrobe</a>
+        <a id="seller-link" class="active" href="/seller.html">Seller Studio</a>
+        <a id="admin-link" href="/admin.html" hidden>Admin Panel</a>
+      </nav>
+      <a class="wordmark" href="/">FITZ <span>⇌ ERROR</span></a>
+      <div class="nav-right">
+        <span id="nav-user-badge" class="role-pill" hidden></span>
+        <a id="account-link" href="/account.html?next=/seller.html">Log in</a>
+        <button id="logout-btn" class="nav-button" type="button" hidden>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">BRAND WORKSPACE // GARMENT UPLOAD &amp; FULFILLMENT</span>
+        <h1>Seller Studio</h1>
+        <p>Upload garments with automatic background cleanup, set S/M/L stock, publish to the live fitting room, and fulfill customer orders.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="hero-add-btn" class="btn-primary" type="button" hidden>+ Upload Garment</button>
+        <a class="btn-outline" href="/">View Live Shop ↗</a>
       </div>
     </section>
-  </main><script src="/nav.js" defer></script><script src="/seller.js" defer></script>
+
+    <section id="seller-gate" class="gate-card" hidden>
+      <span class="eyebrow">SELLER ACCESS REQUIRED</span>
+      <h2 id="gate-title">Sign in as a Brand Seller</h2>
+      <p id="gate-copy">Upload garments, edit pricing and S/M/L stock, and manage incoming orders. Sign in with a Brand Seller or Admin account to continue.</p>
+      <div class="gate-actions">
+        <a class="btn-primary" href="/account.html?next=/seller.html">Log in to Seller Studio →</a>
+        <a class="btn-outline" href="/">Return to Shop</a>
+      </div>
+    </section>
+
+    <div id="seller-workspace" class="dashboard-shell" hidden>
+      <aside class="sidebar-rail">
+        <div class="sidebar-brand">
+          <span class="eyebrow">ACTIVE BRAND</span>
+          <strong id="studio-brand-name">ISSUED ERROR</strong>
+          <small id="studio-user-email" class="muted"></small>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Seller Studio sections">
+          <button class="side-tab active" data-tab="inventory" type="button">
+            <span>Inventory</span>
+            <span id="tab-count-inventory" class="tab-count">0</span>
+          </button>
+          <button class="side-tab" data-tab="create" type="button">
+            <span>+ Add Product</span>
+          </button>
+          <button class="side-tab" data-tab="orders" type="button">
+            <span>Orders</span>
+            <span id="tab-count-orders" class="tab-count">0</span>
+          </button>
+          <button class="side-tab" data-tab="analytics" type="button">
+            <span>Analytics</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-stats">
+          <div class="mini-stat">
+            <span>Live</span>
+            <strong id="rail-live-count">0</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Units</span>
+            <strong id="rail-stock-count">0</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <!-- TAB 1: INVENTORY -->
+        <section id="view-inventory">
+          <div class="seller-split">
+            <aside class="inventory-pane">
+              <div class="inventory-controls">
+                <input id="seller-filter" type="search" placeholder="Search name, brand, or ID…">
+                <div id="inv-status-pills" class="filter-pills">
+                  <button class="filter-pill active" data-status="all" type="button">All</button>
+                  <button class="filter-pill" data-status="live" type="button">Live</button>
+                  <button class="filter-pill" data-status="draft" type="button">Draft</button>
+                  <button class="filter-pill" data-status="low" type="button">Low Stock</button>
+                </div>
+              </div>
+              <div id="seller-items" class="inventory-list"></div>
+            </aside>
+            <section id="seller-editor" class="editor-pane" aria-label="Product inspector">
+              <div class="editor-empty">
+                <span class="eyebrow">PRODUCT INSPECTOR</span>
+                <h3>Select a garment</h3>
+                <p class="muted">Pick any piece from the left rail to edit pricing, stock, photos, or publish status.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- TAB 2: ADD PRODUCT -->
+        <section id="view-create" hidden>
+          <div class="panel">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">NEW GARMENT // DIRECT TO TRY-ON</span>
+                <h2>Upload Clothing to Storefront</h2>
+              </div>
+              <button id="back-to-inv-btn" class="btn-outline btn-sm" type="button">← Back to Inventory</button>
+            </div>
+
+            <div id="create-success-banner" class="publish-bar is-live" hidden>
+              <div>
+                <strong id="create-success-title">Garment uploaded</strong>
+                <small id="create-success-sub"></small>
+              </div>
+              <div class="hero-actions">
+                <a id="create-tryon-link" class="btn-primary btn-sm" href="/">Test in Try-On →</a>
+                <a class="btn-outline btn-sm" href="/">Open Shop</a>
+              </div>
+            </div>
+
+            <form id="create-form" class="create-studio-grid">
+              <div class="form-stack">
+                <label>Product Name *
+                  <input name="item_name" required maxlength="160" placeholder="e.g. ISSUED ERROR Heavyweight Zip Hoodie">
+                </label>
+
+                <div class="form-grid-2">
+                  <label>Brand
+                    <input id="create-brand-input" name="brand" maxlength="80" placeholder="ISSUED ERROR">
+                  </label>
+                  <label>Price (USD) *
+                    <input name="price" type="number" min="0.01" max="100000" step="0.01" required placeholder="125.00">
+                  </label>
+                </div>
+
+                <div class="form-grid-2">
+                  <label>Category *
+                    <select id="create-category-input" name="category">
+                      <option value="Top">Top</option>
+                      <option value="Outerwear">Outerwear</option>
+                      <option value="Bottom">Bottom</option>
+                      <option value="Dress">Dress</option>
+                      <option value="Footwear">Footwear</option>
+                      <option value="Accessory">Accessory</option>
+                    </select>
+                  </label>
+                  <label>Colorway
+                    <input name="color" maxlength="40" placeholder="Obsidian Black">
+                  </label>
+                </div>
+
+                <label>Description / Fit Notes
+                  <textarea name="description" maxlength="600" placeholder="Boxy cropped silhouette, 480gsm French terry, drop shoulder…"></textarea>
+                </label>
+
+                <div>
+                  <span class="eyebrow">STOCK BY SIZE (S / M / L)</span>
+                  <div class="form-grid-3">
+                    <label>Size S <input name="S" type="number" min="0" max="100000" step="1" value="5" required></label>
+                    <label>Size M <input name="M" type="number" min="0" max="100000" step="1" value="8" required></label>
+                    <label>Size L <input name="L" type="number" min="0" max="100000" step="1" value="5" required></label>
+                  </div>
+                </div>
+
+                <label>External Brand Store URL (optional)
+                  <input name="store_url" type="url" placeholder="https://issuederror.com/products/...">
+                </label>
+
+                <label class="check-row">
+                  <input name="visible" type="checkbox" checked>
+                  <span>Publish immediately to the live Shop &amp; Try-On studio</span>
+                </label>
+
+                <p id="create-status" class="status" role="status"></p>
+                <div class="hero-actions">
+                  <button id="create-submit-btn" class="btn-primary" type="submit">Save &amp; Publish Product →</button>
+                  <button id="create-reset-btn" class="btn-outline" type="button">Reset Form</button>
+                </div>
+              </div>
+
+              <!-- RIGHT: GARMENT IMAGE & BACKGROUND CUTOUT STUDIO -->
+              <div class="create-photo-col">
+                <span class="eyebrow">GARMENT PHOTO &amp; MANNEQUIN CUTOUT *</span>
+                <label id="create-dropzone" class="dropzone" for="create-file-input">
+                  <strong>Drop garment photo or click to upload</strong>
+                  <span class="muted">PNG, JPEG, or WebP · max 5 MB · studio &amp; room backdrops clean automatically</span>
+                  <input id="create-file-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+                </label>
+
+                <div class="cutout-controls">
+                  <label class="check-row">
+                    <input id="bg-remove-toggle" type="checkbox" checked>
+                    <span>Auto-remove garment background (OpenCV cutout) for clean mannequin overlay</span>
+                  </label>
+                  <div class="slider-row">
+                    <div class="slider-head">
+                      <span>Edge Tolerance</span>
+                      <span id="bg-tol-val">38</span>
+                    </div>
+                    <input id="bg-tol-slider" type="range" min="12" max="90" value="38">
+                  </div>
+                  <small id="cutout-meta" class="muted">Upload a garment image to preview its transparent cutout and mannequin fit.</small>
+                </div>
+
+                <div class="preview-tabs">
+                  <button class="preview-tab active" data-preview="cutout" type="button">Cutout</button>
+                  <button class="preview-tab" data-preview="original" type="button">Original</button>
+                  <button class="preview-tab" data-preview="mannequin" type="button">On Mannequin</button>
+                </div>
+
+                <div id="studio-preview-box" class="studio-preview-box">
+                  <span class="muted">No image uploaded yet</span>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 3: ORDERS -->
+        <section id="view-orders" hidden>
+          <div class="panel">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">FULFILLMENT QUEUE</span>
+                <h2>Customer Purchases</h2>
+              </div>
+              <button id="refresh-orders-btn" class="btn-outline btn-sm" type="button">Refresh</button>
+            </div>
+            <div id="seller-orders-wrap"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: ANALYTICS -->
+        <section id="view-analytics" hidden>
+          <div id="seller-kpi-grid" class="kpi-grid"></div>
+          <div class="panel">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">ENGAGEMENT &amp; CONVERSION</span>
+                <h2>Per-Garment Performance</h2>
+              </div>
+              <span class="muted">Click column headers to sort</span>
+            </div>
+            <div id="seller-analytics-wrap"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    I S S U E D ⇌ E R R O R &nbsp;·&nbsp; TRYON FITZ SELLER STUDIO
+  </footer>
+
+  <script src="/nav.js" defer></script>
+  <script src="/bgremove.js" defer></script>
+  <script src="/seller.js" defer></script>
 </body>
 </html>

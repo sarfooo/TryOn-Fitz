@@ -1,1 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 350" role="img" aria-label="Drawn character under construction"><rect width="280" height="350" fill="#f7f7f5"/><path d="M35 305h210M55 56h35M190 56h35M44 68V35m192 33V35" stroke="#deded9" stroke-width="2" stroke-linecap="round"/><circle cx="140" cy="76" r="35" fill="#fff" stroke="#1b1b1b" stroke-width="3"/><path d="M111 74c8-27 48-31 60-3M128 82h1m22 0h1m-17 14c5 4 10 4 15 0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/><path d="M124 110v14l-25 13-13 71 18 5 13-48 2 69h42l2-69 13 48 18-5-13-71-25-13v-14" fill="#fff" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round"/><path d="M119 163h42m-42 70 4 76h18l6-75m14-1-4 76h-18l-6-75" fill="#fff" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round"/><path d="M105 211 93 240m82-29 12 29m-64 69-9 12h29v-12m14 0 9 12h-29v-12" fill="#fff" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round"/><path d="M106 141 83 178m91-37 23 37" stroke="#a8a8a2" stroke-width="2" stroke-dasharray="5 5"/><circle cx="223" cy="117" r="19" fill="#fff" stroke="#1b1b1b" stroke-width="2"/><path d="M223 106v11m0 8v1" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 380" role="img" aria-label="Full-body model frame silhouette">
+  <defs>
+    <radialGradient id="charBg" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#17171b"/>
+      <stop offset="100%" stop-color="#070708"/>
+    </radialGradient>
+    <linearGradient id="charBody" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#34343c"/>
+      <stop offset="55%" stop-color="#1e1e24"/>
+      <stop offset="100%" stop-color="#121216"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="380" fill="url(#charBg)"/>
+  <!-- Viewfinder Corner Brackets -->
+  <g stroke="rgba(255,255,255,0.22)" stroke-width="1.2" fill="none">
+    <path d="M22 22h18M22 22v18M258 22h-18M258 22v18M22 358h18M22 358v-18M258 358h-18M258 358v-18"/>
+    <line x1="140" y1="30" x2="140" y2="350" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2 5"/>
+  </g>
+  <!-- Ground Line -->
+  <ellipse cx="140" cy="346" rx="44" ry="6" fill="rgba(0,0,0,0.65)"/>
+  <!-- Cohesive Symmetrical Sculpted Full-Body Silhouette -->
+  <g fill="url(#charBody)" stroke="rgba(255,255,255,0.42)" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Neck & Head -->
+    <path d="M132 76 C132 82 130 86 125 89 L155 89 C150 86 148 82 148 76 Z"/>
+    <path d="M140 36 C151 36 158 45 157 57 C156 67 150 77 140 78 C130 77 124 67 123 57 C122 45 129 36 140 36 Z"/>
+    <!-- Left Arm -->
+    <path d="M108 97 C101 100 97 108 95 122 L89 168 C87 182 86 196 85 208 C84 214 87 220 91 221 C94 222 97 218 98 212 L102 178 C105 160 108 138 112 124 Z"/>
+    <!-- Right Arm -->
+    <path d="M172 97 C179 100 183 108 185 122 L191 168 C193 182 194 196 195 208 C196 214 193 220 189 221 C186 222 183 218 182 212 L178 178 C175 160 172 138 168 124 Z"/>
+    <!-- Left Leg & Foot -->
+    <path d="M114 202 C113 224 115 252 119 282 C121 300 121 320 121 335 L119 342 C115 345 111 347 111 349 C111 351 120 351 128 351 C133 351 135 348 135 344 L136 334 C138 312 139 288 139 266 C139 244 139 226 140 212 Z"/>
+    <!-- Right Leg & Foot -->
+    <path d="M166 202 C167 224 165 252 161 282 C159 300 159 320 159 335 L161 342 C165 345 169 347 169 349 C169 351 160 351 152 351 C147 351 145 348 145 344 L144 334 C142 312 141 288 141 266 C141 244 141 226 140 212 Z"/>
+    <!-- Torso -->
+    <path d="M125 89 C117 92 111 94 107 98 C106 108 108 120 112 134 C115 148 117 166 115 184 C113 194 113 202 115 208 C120 216 131 220 140 220 C149 220 160 216 165 208 C167 202 167 194 165 184 C163 166 165 148 168 134 C172 120 174 108 173 98 C169 94 163 92 155 89 C150 92 145 94 140 94 C135 94 130 92 125 89 Z"/>
+  </g>
+</svg>

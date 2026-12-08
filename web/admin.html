@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TryOn Fitz Admin Panel — platform overview, user roles, catalog moderation, orders, and security audit log.">
+  <title>FITZ ⇌ ADMIN PANEL</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@400;500;700&family=Quantico:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-left" aria-label="Primary">
+        <a href="/">Shop</a>
+        <a href="/wardrobe.html">My Wardrobe</a>
+        <a id="seller-link" href="/seller.html" hidden>Seller Studio</a>
+        <a id="admin-link" class="active" href="/admin.html">Admin Panel</a>
+      </nav>
+      <a class="wordmark" href="/">FITZ <span>⇌ ERROR</span></a>
+      <div class="nav-right">
+        <span id="nav-user-badge" class="role-pill" hidden></span>
+        <a id="account-link" href="/account.html?next=/admin.html">Log in</a>
+        <button id="logout-btn" class="nav-button" type="button" hidden>Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">PLATFORM GOVERNANCE // ADMIN CLEARANCE</span>
+        <h1>Admin Panel</h1>
+        <p>Monitor site-wide try-on &amp; revenue telemetry, moderate seller listings, manage user roles, and inspect security audit events.</p>
+      </div>
+      <div class="hero-actions">
+        <a id="admin-studio-link" class="btn-outline" href="/seller.html" hidden>Open Seller Studio →</a>
+        <button id="admin-import-btn" class="btn-primary" type="button" hidden>Import Grailed Seed</button>
+      </div>
+    </section>
+
+    <section id="admin-gate" class="gate-card" hidden>
+      <span class="eyebrow">ACCESS RESTRICTED // US-19 RBAC</span>
+      <h2 id="admin-gate-title">Admin Clearance Required</h2>
+      <p id="admin-gate-copy">Only authorized Platform Admins can manage users, moderate cross-brand inventory, or inspect platform audit logs.</p>
+      <div class="gate-actions">
+        <a class="btn-primary" href="/account.html?next=/admin.html">Admin Log in →</a>
+        <a class="btn-outline" href="/">Return to Shop</a>
+      </div>
+    </section>
+
+    <div id="admin-workspace" class="dashboard-shell" hidden>
+      <aside class="sidebar-rail">
+        <div class="sidebar-brand">
+          <span class="eyebrow">ADMINISTRATOR</span>
+          <strong>PLATFORM CONSOLE</strong>
+          <small id="admin-email" class="muted"></small>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin sections">
+          <button class="side-tab active" data-tab="overview" type="button">
+            <span>Overview</span>
+          </button>
+          <button class="side-tab" data-tab="catalog" type="button">
+            <span>Catalog</span>
+            <span id="admin-count-catalog" class="tab-count">0</span>
+          </button>
+          <button class="side-tab" data-tab="users" type="button">
+            <span>Users &amp; Roles</span>
+            <span id="admin-count-users" class="tab-count">0</span>
+          </button>
+          <button class="side-tab" data-tab="orders" type="button">
+            <span>Orders &amp; Audit</span>
+            <span id="admin-count-orders" class="tab-count">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-stats">
+          <div class="mini-stat">
+            <span>Sellers</span>
+            <strong id="rail-sellers">0</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Orders</span>
+            <strong id="rail-orders">0</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <!-- TAB 1: OVERVIEW -->
+        <section id="admin-view-overview">
+          <div id="admin-kpi-grid" class="kpi-grid"></div>
+
+          <div class="panel" style="margin-top: 20px;">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">TOP GARMENTS</span>
+                <h2>Highest Engagement &amp; Conversion</h2>
+              </div>
+              <a class="btn-outline btn-sm" href="/seller.html?tab=create">+ Add Product</a>
+            </div>
+            <div id="admin-top-items"></div>
+          </div>
+
+          <div class="admin-overview-split">
+            <div class="panel">
+              <div class="section-head">
+                <div>
+                  <span class="eyebrow">RECENT ACTIVITY</span>
+                  <h2>Latest Orders</h2>
+                </div>
+              </div>
+              <div id="admin-overview-orders"></div>
+            </div>
+            <div class="panel">
+              <div class="section-head">
+                <div>
+                  <span class="eyebrow">SECURITY TRAIL</span>
+                  <h2>Recent Audit Events</h2>
+                </div>
+              </div>
+              <div id="admin-overview-audit"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CATALOG MODERATION -->
+        <section id="admin-view-catalog" hidden>
+          <div class="panel">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">SITE-WIDE MODERATION</span>
+                <h2>All Catalog Products</h2>
+              </div>
+              <div class="toolbar-controls">
+                <input id="admin-catalog-search" type="search" placeholder="Filter by title, brand, owner…">
+                <select id="admin-catalog-filter">
+                  <option value="all">All Sources &amp; Status</option>
+                  <option value="live">Live Only</option>
+                  <option value="draft">Drafts Only</option>
+                  <option value="brand">Brand Uploads Only</option>
+                  <option value="grailed">Grailed Imports Only</option>
+                </select>
+              </div>
+            </div>
+            <div id="admin-catalog-table"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: USERS & ROLES -->
+        <section id="admin-view-users" hidden>
+          <div class="panel">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">PROVISION ACCOUNT</span>
+                <h2>Create Seller / Admin / Shopper</h2>
+              </div>
+            </div>
+            <form id="admin-create-user-form" class="form-grid-3">
+              <label>Email *
+                <input name="email" type="email" required placeholder="brand@issuederror.com">
+              </label>
+              <label>Temporary Password *
+                <input name="password" type="password" minlength="8" required placeholder="Min 8 characters">
+              </label>
+              <label>Role *
+                <select name="role">
+                  <option value="seller">Seller (Brand Owner)</option>
+                  <option value="admin">Platform Admin</option>
+                  <option value="shopper">Shopper</option>
+                </select>
+              </label>
+              <label>Display Name
+                <input name="display_name" maxlength="80" placeholder="McCoy Aryee">
+              </label>
+              <label>Brand Name
+                <input name="brand_name" maxlength="80" placeholder="ISSUED ERROR">
+              </label>
+              <div style="display:flex; align-items:flex-end;">
+                <button class="btn-primary full" type="submit">+ Create Account</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel" style="margin-top: 20px;">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">ROLE-BASED ACCESS CONTROL</span>
+                <h2>Registered Accounts</h2>
+              </div>
+            </div>
+            <div id="admin-users-table"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: ORDERS & AUDIT LOG -->
+        <section id="admin-view-orders" hidden>
+          <div class="panel">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">TRANSACTIONS</span>
+                <h2>All Platform Orders</h2>
+              </div>
+              <button id="admin-refresh-orders" class="btn-outline btn-sm" type="button">Refresh</button>
+            </div>
+            <div id="admin-orders-table"></div>
+          </div>
+
+          <div class="panel" style="margin-top: 20px;">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">SECURITY &amp; GOVERNANCE TRAIL</span>
+                <h2>Audit Log</h2>
+              </div>
+            </div>
+            <div id="admin-audit-table"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    I S S U E D ⇌ E R R O R &nbsp;·&nbsp; TRYON FITZ ADMIN CONSOLE
+  </footer>
+
+  <script src="/nav.js" defer></script>
+  <script src="/admin.js" defer></script>
+</body>
+</html>
